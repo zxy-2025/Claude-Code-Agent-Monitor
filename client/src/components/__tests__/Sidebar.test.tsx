@@ -225,6 +225,14 @@ describe("Sidebar", () => {
     expect(screen.getByText("Claude Code Monitor")).toBeInTheDocument();
   });
 
+  it("marks the shell with the WorkBuddy visual system", () => {
+    renderSidebar(true);
+    expect(screen.getByRole("complementary")).toHaveAttribute(
+      "data-visual-system",
+      "workbuddy"
+    );
+  });
+
   it("should render all navigation links", () => {
     renderSidebar(true);
     expect(screen.getByText("Dashboard")).toBeInTheDocument();

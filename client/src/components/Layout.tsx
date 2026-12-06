@@ -263,7 +263,7 @@ export function Layout({ wsConnected }: LayoutProps) {
 
   return (
     <PaletteActionProvider>
-      <div className="min-h-screen bg-surface-0">
+      <div className="dashboard-shell min-h-screen bg-surface-0">
         <a href="#main-content" className="skip-to-content">
           {t("skipToContent")}
         </a>
@@ -276,16 +276,16 @@ export function Layout({ wsConnected }: LayoutProps) {
         <main
           id="main-content"
           tabIndex={-1}
-          className="min-h-screen min-w-0 transition-[margin-left,width] duration-200 outline-none"
+          className="dashboard-main min-h-screen min-w-0 transition-[margin-left,width] duration-200 outline-none"
           style={{
-            marginLeft: collapsed ? "4.25rem" : "15rem",
-            width: collapsed ? "calc(100% - 4.25rem)" : "calc(100% - 15rem)",
+            marginLeft: collapsed ? "4.25rem" : "16rem",
+            width: collapsed ? "calc(100% - 4.25rem)" : "calc(100% - 16rem)",
           }}
         >
           {/* overflow-x-clip (not -hidden) clips horizontal overflow without
             creating a scroll container, so descendant `position: sticky`
             elements (e.g. the Settings page TOC) still pin to the window. */}
-          <div className="p-5 lg:p-6 max-w-full overflow-x-clip">
+          <div className="dashboard-content max-w-full overflow-x-clip">
             <Outlet />
           </div>
         </main>
