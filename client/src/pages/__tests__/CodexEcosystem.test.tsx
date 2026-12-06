@@ -292,6 +292,14 @@ describe("Codex ecosystem page", () => {
     expect(container.querySelector('[data-theme-preserved="true"]')).toBeInTheDocument();
   });
 
+  it("keeps the first load compact instead of rendering one blank card", () => {
+    vi.mocked(api.codexEcosystem.get).mockReturnValue(new Promise(() => {}));
+    render(<CodexEcosystem />);
+
+    expect(screen.getByTestId("codex-loading-metrics").children).toHaveLength(6);
+    expect(screen.getByTestId("codex-loading-list")).toBeInTheDocument();
+  });
+
   it("shows the headline counts from the snapshot", async () => {
     render(<CodexEcosystem />);
     await waitFor(() => expect(screen.getByText("alpha-skill")).toBeTruthy());

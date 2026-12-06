@@ -181,7 +181,7 @@ import type {
   CodexSkillSource,
 } from "../lib/types";
 import { EmptyState } from "../components/EmptyState";
-import { CardSkeleton } from "../components/Skeleton";
+import { Skeleton } from "../components/Skeleton";
 
 /** Tabs the page can show. */
 type TabKey = "skills" | "plugins" | "connectors" | "memory" | "guidelines";
@@ -637,6 +637,25 @@ export function CodexEcosystem() {
         <div className="card border-red-500/40 bg-red-500/10 p-4 text-sm text-red-300">{error}</div>
       )}
 
+      {loading && (
+        <div
+          className="grid grid-cols-2 gap-3 md:grid-cols-3 lg:grid-cols-6"
+          data-testid="codex-loading-metrics"
+          aria-busy="true"
+          aria-label={t("refreshing")}
+        >
+          {Array.from({ length: 6 }, (_, index) => (
+            <div key={index} className="card p-3">
+              <div className="flex items-center justify-between gap-2">
+                <Skeleton className="h-3 w-16" />
+                <Skeleton className="h-3.5 w-3.5" rounded="sm" />
+              </div>
+              <Skeleton className="mt-3 h-5 w-14" />
+            </div>
+          ))}
+        </div>
+      )}
+
       {summary && (
         <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-6 gap-3">
           {(
@@ -679,7 +698,27 @@ export function CodexEcosystem() {
         })}
       </div>
 
-      {loading && <CardSkeleton />}
+      {loading && (
+        <div
+          className="card overflow-hidden"
+          data-testid="codex-loading-list"
+          aria-busy="true"
+          aria-label={t("refreshing")}
+        >
+          {Array.from({ length: 5 }, (_, index) => (
+            <div
+              key={index}
+              className="flex items-center gap-3 border-b border-border/70 px-4 py-4 last:border-b-0"
+            >
+              <div className="min-w-0 flex-1 space-y-2">
+                <Skeleton className="h-4 w-2/5" />
+                <Skeleton className="h-3 w-3/4" />
+              </div>
+              <Skeleton className="h-3 w-20" />
+            </div>
+          ))}
+        </div>
+      )}
 
       {!loading && snapshot && tab === "skills" && (
         <div className="space-y-3">
