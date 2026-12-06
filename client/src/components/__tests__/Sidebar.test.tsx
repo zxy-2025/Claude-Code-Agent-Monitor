@@ -240,6 +240,14 @@ describe("Sidebar", () => {
     expect(dashboard).toHaveClass("text-[15px]");
   });
 
+  it("keeps compact navigation links labelled for assistive technology", () => {
+    renderSidebar(true);
+    expect(screen.getByRole("link", { name: "Dashboard" })).toHaveAttribute(
+      "aria-label",
+      "Dashboard"
+    );
+  });
+
   it("should render all navigation links", () => {
     renderSidebar(true);
     expect(screen.getByText("Dashboard")).toBeInTheDocument();

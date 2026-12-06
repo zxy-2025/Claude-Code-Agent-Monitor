@@ -276,11 +276,9 @@ export function Layout({ wsConnected }: LayoutProps) {
         <main
           id="main-content"
           tabIndex={-1}
-          className="dashboard-main min-h-screen min-w-0 transition-[margin-left,width] duration-200 outline-none"
-          style={{
-            marginLeft: collapsed ? "4.25rem" : "16rem",
-            width: collapsed ? "calc(100% - 4.25rem)" : "calc(100% - 16rem)",
-          }}
+          className={`dashboard-main min-h-screen min-w-0 transition-[margin-left,width] duration-200 outline-none ${
+            collapsed ? "is-sidebar-collapsed" : "is-sidebar-expanded"
+          }`}
         >
           {/* overflow-x-clip (not -hidden) clips horizontal overflow without
             creating a scroll container, so descendant `position: sticky`

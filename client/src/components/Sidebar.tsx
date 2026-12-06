@@ -860,12 +860,16 @@ export function Sidebar({ wsConnected, collapsed, onToggle }: SidebarProps) {
     >
       {/* Brand */}
       <div className="flex-shrink-0 border-b border-[rgb(var(--shell-border-rgb))] px-4 py-5">
-        <div className={`flex items-center ${collapsed ? "justify-center" : "gap-3 px-1"}`}>
+        <div
+          className={`dashboard-sidebar-brand flex items-center ${
+            collapsed ? "justify-center" : "gap-3 px-1"
+          }`}
+        >
           <div className="flex h-9 w-9 flex-shrink-0 items-center justify-center rounded-[12px] bg-[rgb(var(--shell-selected-rgb))]">
             <Activity className="h-[18px] w-[18px] text-[rgb(var(--shell-text-strong-rgb))]" />
           </div>
           {!collapsed && (
-            <div className="min-w-0">
+            <div className="dashboard-sidebar-brand-copy min-w-0">
               <h1 className="truncate text-[15px] font-semibold leading-5 text-[rgb(var(--shell-text-strong-rgb))]">
                 {t("nav:brand")}
               </h1>
@@ -894,6 +898,7 @@ export function Sidebar({ wsConnected, collapsed, onToggle }: SidebarProps) {
                 to={to}
                 end={to === "/"}
                 title={collapsed ? label : undefined}
+                aria-label={label}
                 className={({ isActive }) =>
                   `dashboard-nav-item relative flex min-h-11 items-center gap-3 rounded-[12px] text-[15px] font-medium transition-colors duration-150 ${
                     collapsed ? "justify-center px-2.5 py-2" : "px-3.5 py-2"
@@ -935,7 +940,7 @@ export function Sidebar({ wsConnected, collapsed, onToggle }: SidebarProps) {
       </div>
 
       {/* Language controls */}
-      <div className="flex-shrink-0 px-3 pb-2">
+      <div className="dashboard-sidebar-language flex-shrink-0 px-3 pb-2">
         {collapsed ? (
           <CollapsedLanguagePicker
             value={currentLanguage}
@@ -978,7 +983,7 @@ export function Sidebar({ wsConnected, collapsed, onToggle }: SidebarProps) {
             <Sun className="w-4 h-4 flex-shrink-0" />
           )}
           {!collapsed && (
-            <span>
+            <span className="dashboard-sidebar-action-label">
               {isLight ? t("nav:themeDark") : t("nav:themeLight")}
             </span>
           )}
@@ -986,7 +991,7 @@ export function Sidebar({ wsConnected, collapsed, onToggle }: SidebarProps) {
       </div>
 
       {/* Collapse toggle */}
-      <div className="flex-shrink-0 px-3 py-2">
+      <div className="dashboard-sidebar-collapse flex-shrink-0 px-3 py-2">
         <button
           onClick={onToggle}
           className={`w-full rounded-[10px] transition-colors ${
@@ -1002,7 +1007,7 @@ export function Sidebar({ wsConnected, collapsed, onToggle }: SidebarProps) {
           ) : (
             <>
               <PanelLeftClose className="w-4 h-4 flex-shrink-0" />
-              <span>
+            <span className="dashboard-sidebar-action-label">
                 {t("nav:collapseShort")}
               </span>
             </>
