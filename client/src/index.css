@@ -148,12 +148,7 @@ html.light {
   background: rgb(var(--shell-bg-rgb));
   color: rgb(var(--shell-text-rgb));
   font-family:
-    Inter,
-    "PingFang SC",
-    "Microsoft YaHei UI",
-    "Segoe UI Variable",
-    "Segoe UI",
-    sans-serif;
+    Inter, "PingFang SC", "Microsoft YaHei UI", "Segoe UI Variable", "Segoe UI", sans-serif;
   font-feature-settings:
     "cv02" 1,
     "cv03" 1,

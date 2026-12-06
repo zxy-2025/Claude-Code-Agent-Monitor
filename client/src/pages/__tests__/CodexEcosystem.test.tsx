@@ -289,9 +289,7 @@ beforeEach(() => {
 describe("Codex ecosystem page", () => {
   it("marks the page as preserving the existing theme colors", () => {
     const { container } = render(<CodexEcosystem />);
-    expect(
-      container.querySelector('[data-theme-preserved="true"]')
-    ).toBeInTheDocument();
+    expect(container.querySelector('[data-theme-preserved="true"]')).toBeInTheDocument();
   });
 
   it("shows the headline counts from the snapshot", async () => {

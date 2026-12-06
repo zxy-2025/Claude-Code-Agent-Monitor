@@ -227,10 +227,7 @@ describe("Sidebar", () => {
 
   it("marks the shell with the WorkBuddy visual system", () => {
     renderSidebar(true);
-    expect(screen.getByRole("complementary")).toHaveAttribute(
-      "data-visual-system",
-      "workbuddy"
-    );
+    expect(screen.getByRole("complementary")).toHaveAttribute("data-visual-system", "workbuddy");
   });
 
   it("uses the WorkBuddy navigation row rhythm", () => {

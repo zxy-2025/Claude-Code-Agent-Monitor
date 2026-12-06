@@ -1007,9 +1007,7 @@ export function Sidebar({ wsConnected, collapsed, onToggle }: SidebarProps) {
           ) : (
             <>
               <PanelLeftClose className="w-4 h-4 flex-shrink-0" />
-            <span className="dashboard-sidebar-action-label">
-                {t("nav:collapseShort")}
-              </span>
+              <span className="dashboard-sidebar-action-label">{t("nav:collapseShort")}</span>
             </>
           )}
         </button>
@@ -1093,7 +1091,9 @@ export function Sidebar({ wsConnected, collapsed, onToggle }: SidebarProps) {
                 className={`w-3.5 h-3.5 flex-shrink-0 ${checking ? "animate-spin" : ""}`}
                 aria-hidden
               />
-              <span className="dashboard-sidebar-update-label font-medium truncate">{checkTitle}</span>
+              <span className="dashboard-sidebar-update-label font-medium truncate">
+                {checkTitle}
+              </span>
             </span>
             {updateAvailable && !checking && (
               <span className="w-1.5 h-1.5 rounded-full bg-emerald-400 flex-shrink-0" />
@@ -1124,7 +1124,9 @@ export function Sidebar({ wsConnected, collapsed, onToggle }: SidebarProps) {
               <span className="w-6 h-6 rounded-md bg-surface-3 flex items-center justify-center">
                 <Globe className="w-3.5 h-3.5 flex-shrink-0" />
               </span>
-              <span className="dashboard-sidebar-footer-label font-medium text-gray-300 truncate">{websiteLabel}</span>
+              <span className="dashboard-sidebar-footer-label font-medium text-gray-300 truncate">
+                {websiteLabel}
+              </span>
             </a>
           </div>
         )}
