@@ -118,6 +118,95 @@
   }
 }
 
+:root {
+  --shell-bg-rgb: var(--c-b-surface-0);
+  --shell-sidebar-rgb: var(--c-b-surface-1);
+  --shell-content-rgb: var(--c-b-surface-0);
+  --shell-border-rgb: var(--c-bd-border);
+  --shell-control-hover-rgb: var(--c-b-surface-3);
+  --shell-selected-rgb: 32 45 66;
+  --shell-text-strong-rgb: var(--c-t-fg-strong);
+  --shell-text-rgb: var(--c-t-gray-100);
+  --shell-text-muted-rgb: var(--c-t-gray-500);
+  --shell-content-max: 1600px;
+}
+
+html.light {
+  --shell-bg-rgb: 238 244 255;
+  --shell-sidebar-rgb: 234 242 255;
+  --shell-content-rgb: 241 245 249;
+  --shell-border-rgb: 205 220 241;
+  --shell-control-hover-rgb: 222 235 252;
+  --shell-selected-rgb: 219 234 255;
+  --shell-text-strong-rgb: 23 43 73;
+  --shell-text-rgb: 42 62 89;
+  --shell-text-muted-rgb: 91 111 138;
+}
+
+.dashboard-shell {
+  min-height: 100vh;
+  background: rgb(var(--shell-bg-rgb));
+  color: rgb(var(--shell-text-rgb));
+  font-family:
+    Inter,
+    "PingFang SC",
+    "Microsoft YaHei UI",
+    "Segoe UI Variable",
+    "Segoe UI",
+    sans-serif;
+  font-feature-settings:
+    "cv02" 1,
+    "cv03" 1,
+    "cv04" 1,
+    "cv11" 1;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+.dashboard-content {
+  width: 100%;
+  max-width: var(--shell-content-max);
+  margin-inline: auto;
+  padding: 24px;
+}
+
+.dashboard-content h1 {
+  font-size: 1.5rem;
+  font-weight: 600;
+  letter-spacing: -0.015em;
+  line-height: 1.25;
+}
+
+.dashboard-content h2 {
+  font-size: 1rem;
+  font-weight: 600;
+  line-height: 1.4;
+}
+
+.dashboard-content h3 {
+  font-size: 0.9375rem;
+  font-weight: 600;
+  line-height: 1.45;
+}
+
+.dashboard-content input,
+.dashboard-content button,
+.dashboard-content table {
+  font-variant-numeric: tabular-nums;
+}
+
+@media (min-width: 1024px) {
+  .dashboard-content {
+    padding: 32px;
+  }
+}
+
+@media (max-width: 639px) {
+  .dashboard-content {
+    padding: 20px;
+  }
+}
+
 @keyframes pulse-dot {
   0%,
   100% {

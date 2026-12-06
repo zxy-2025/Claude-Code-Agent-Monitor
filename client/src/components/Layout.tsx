@@ -285,7 +285,7 @@ export function Layout({ wsConnected }: LayoutProps) {
           {/* overflow-x-clip (not -hidden) clips horizontal overflow without
             creating a scroll container, so descendant `position: sticky`
             elements (e.g. the Settings page TOC) still pin to the window. */}
-          <div className="dashboard-content max-w-full overflow-x-clip">
+          <div className="dashboard-content overflow-x-clip">
             <Outlet />
           </div>
         </main>

@@ -224,7 +224,14 @@ export default {
         accent: { DEFAULT: token("b-accent") },
       },
       fontFamily: {
-        sans: ["Inter", "-apple-system", "BlinkMacSystemFont", "Segoe UI", "sans-serif"],
+        sans: [
+          "Inter",
+          "PingFang SC",
+          "Microsoft YaHei UI",
+          "Segoe UI Variable",
+          "Segoe UI",
+          "sans-serif",
+        ],
         mono: ["JetBrains Mono", "Fira Code", "Consolas", "monospace"],
       },
       animation: {
