@@ -611,7 +611,7 @@ export function CodexEcosystem() {
   const summary = snapshot?.summary;
 
   return (
-    <div className="space-y-6">
+    <div data-theme-preserved="true" className="codex-ecosystem-page space-y-8">
       <div className="flex flex-wrap items-start justify-between gap-3">
         <div className="min-w-0">
           <h1 className="text-xl font-semibold text-gray-50 tracking-tight">{t("title")}</h1>

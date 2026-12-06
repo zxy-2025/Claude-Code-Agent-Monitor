@@ -189,6 +189,14 @@ html.light {
   line-height: 1.45;
 }
 
+/*
+ * The Codex ecosystem page intentionally keeps the semantic colors from
+ * theme.css. Do not move WorkBuddy shell surface colors into this page scope.
+ */
+.codex-ecosystem-page {
+  color-scheme: inherit;
+}
+
 .dashboard-content input,
 .dashboard-content button,
 .dashboard-content table {
