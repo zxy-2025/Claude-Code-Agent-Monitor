@@ -1024,7 +1024,7 @@ export function Sidebar({ wsConnected, collapsed, onToggle }: SidebarProps) {
           onClick={() => setStatusModalOpen(true)}
           aria-label={t("nav:connectionDetails")}
           title={t("nav:connectionDetails")}
-          className={`rounded-lg border border-border bg-surface-2 hover:bg-surface-3 transition-colors text-left cursor-pointer ${
+          className={`dashboard-sidebar-status rounded-lg border border-border bg-surface-2 hover:bg-surface-3 transition-colors text-left cursor-pointer ${
             collapsed
               ? "w-8 h-8 mx-auto flex items-center justify-center p-0"
               : "block w-full px-2.5 py-2"
@@ -1044,13 +1044,13 @@ export function Sidebar({ wsConnected, collapsed, onToggle }: SidebarProps) {
                 <WifiOff className="w-3.5 h-3.5 flex-shrink-0" />
               )}
               {!collapsed && (
-                <span className="font-medium">
+                <span className="dashboard-sidebar-status-label font-medium">
                   {wsConnected ? t("nav:live") : t("nav:disconnected")}
                 </span>
               )}
             </span>
             {!collapsed && (
-              <span className="text-[11px] font-medium text-gray-600">{`v${__APP_VERSION__}`}</span>
+              <span className="dashboard-sidebar-version text-[11px] font-medium text-gray-600">{`v${__APP_VERSION__}`}</span>
             )}
           </div>
         </button>
@@ -1080,7 +1080,7 @@ export function Sidebar({ wsConnected, collapsed, onToggle }: SidebarProps) {
             onClick={onCheckUpdates}
             disabled={checking}
             title={checkTitle}
-            className={`w-full rounded-lg border bg-surface-2 px-2.5 py-2 text-xs transition-colors disabled:opacity-60 flex items-center justify-between gap-2 ${
+            className={`dashboard-sidebar-update w-full rounded-lg border bg-surface-2 px-2.5 py-2 text-xs transition-colors disabled:opacity-60 flex items-center justify-between gap-2 ${
               updateAvailable
                 ? "border-emerald-500/40 text-emerald-300 hover:bg-emerald-500/10"
                 : checkError
@@ -1093,7 +1093,7 @@ export function Sidebar({ wsConnected, collapsed, onToggle }: SidebarProps) {
                 className={`w-3.5 h-3.5 flex-shrink-0 ${checking ? "animate-spin" : ""}`}
                 aria-hidden
               />
-              <span className="font-medium truncate">{checkTitle}</span>
+              <span className="dashboard-sidebar-update-label font-medium truncate">{checkTitle}</span>
             </span>
             {updateAvailable && !checking && (
               <span className="w-1.5 h-1.5 rounded-full bg-emerald-400 flex-shrink-0" />
@@ -1101,30 +1101,30 @@ export function Sidebar({ wsConnected, collapsed, onToggle }: SidebarProps) {
           </button>
         )}
         {!collapsed && (
-          <div className="space-y-1.5">
+          <div className="dashboard-sidebar-footer-links space-y-1.5">
             <a
               href="https://github.com/hoangsonww"
               target="_blank"
               rel="noopener noreferrer"
-              className="group flex items-center gap-2.5 rounded-lg border border-transparent px-2.5 py-2 text-xs text-gray-300 hover:text-gray-200 hover:bg-surface-3 hover:border-border transition-colors"
+              className="dashboard-sidebar-footer-link group flex items-center gap-2.5 rounded-lg border border-transparent px-2.5 py-2 text-xs text-gray-300 hover:text-gray-200 hover:bg-surface-3 hover:border-border transition-colors"
               title={t("nav:github")}
             >
               <span className="w-6 h-6 rounded-md bg-surface-3 flex items-center justify-center">
                 <Github className="w-3.5 h-3.5 flex-shrink-0" />
               </span>
-              <span className="font-medium">{t("nav:github")}</span>
+              <span className="dashboard-sidebar-footer-label font-medium">{t("nav:github")}</span>
             </a>
             <a
               href="https://sonnguyenhoang.com"
               target="_blank"
               rel="noopener noreferrer"
-              className="group flex items-center gap-2.5 rounded-lg border border-transparent px-2.5 py-2 text-xs text-gray-300 hover:text-gray-200 hover:bg-surface-3 hover:border-border transition-colors"
+              className="dashboard-sidebar-footer-link group flex items-center gap-2.5 rounded-lg border border-transparent px-2.5 py-2 text-xs text-gray-300 hover:text-gray-200 hover:bg-surface-3 hover:border-border transition-colors"
               title={websiteLabel}
             >
               <span className="w-6 h-6 rounded-md bg-surface-3 flex items-center justify-center">
                 <Globe className="w-3.5 h-3.5 flex-shrink-0" />
               </span>
-              <span className="font-medium text-gray-300 truncate">{websiteLabel}</span>
+              <span className="dashboard-sidebar-footer-label font-medium text-gray-300 truncate">{websiteLabel}</span>
             </a>
           </div>
         )}

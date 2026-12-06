@@ -261,6 +261,44 @@ html.light {
   .dashboard-nav-item span {
     display: none;
   }
+
+  .dashboard-sidebar-status {
+    display: flex !important;
+    width: 2rem !important;
+    height: 2rem !important;
+    margin-inline: auto;
+    align-items: center;
+    justify-content: center;
+    padding: 0 !important;
+  }
+
+  .dashboard-sidebar-status > div {
+    justify-content: center !important;
+  }
+
+  .dashboard-sidebar-status-label,
+  .dashboard-sidebar-version,
+  .dashboard-sidebar-update-label,
+  .dashboard-sidebar-footer-label {
+    display: none !important;
+  }
+
+  .dashboard-sidebar-update,
+  .dashboard-sidebar-footer-link {
+    display: flex !important;
+    width: 2rem !important;
+    height: 2rem !important;
+    margin-inline: auto;
+    align-items: center;
+    justify-content: center !important;
+    padding: 0 !important;
+  }
+
+  .dashboard-sidebar-footer-links {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+  }
 }
 
 @media (prefers-reduced-motion: reduce) {
