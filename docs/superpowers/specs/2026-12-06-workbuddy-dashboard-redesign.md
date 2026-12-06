@@ -117,3 +117,7 @@
 
 - 范围选择 B。
 - `Codex 生态` 页的主题颜色保留现状。
+
+## 方法署名
+
+UI 返修方法参考 Unslop，作者 Damir Sokolovsky（[@heydamir](https://x.com/heydamir)），许可 CC BY 4.0，项目页：<https://heydamir.design/unslop>。
