@@ -233,6 +233,13 @@ describe("Sidebar", () => {
     );
   });
 
+  it("uses the WorkBuddy navigation row rhythm", () => {
+    renderSidebar(true);
+    const dashboard = screen.getByRole("link", { name: "Dashboard" });
+    expect(dashboard).toHaveClass("min-h-11");
+    expect(dashboard).toHaveClass("text-[15px]");
+  });
+
   it("should render all navigation links", () => {
     renderSidebar(true);
     expect(screen.getByText("Dashboard")).toBeInTheDocument();

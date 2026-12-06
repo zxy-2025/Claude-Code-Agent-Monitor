@@ -854,20 +854,24 @@ export function Sidebar({ wsConnected, collapsed, onToggle }: SidebarProps) {
   return (
     <aside
       data-visual-system="workbuddy"
-      className={`fixed left-0 top-0 bottom-0 bg-surface-1 border-r border-border flex flex-col z-30 overflow-hidden transition-[width] duration-200 ${
-        collapsed ? "w-[4.25rem]" : "w-60"
+      className={`dashboard-sidebar fixed left-0 top-0 bottom-0 z-30 flex flex-col overflow-hidden border-r border-[rgb(var(--shell-border-rgb))] bg-[rgb(var(--shell-sidebar-rgb))] transition-[width] duration-200 ${
+        collapsed ? "w-[4.25rem]" : "w-64"
       }`}
     >
       {/* Brand */}
-      <div className="px-3 py-4 border-b border-border flex-shrink-0">
-        <div className={`flex items-center ${collapsed ? "justify-center" : "gap-3 px-2"}`}>
-          <div className="w-8 h-8 rounded-lg bg-accent/20 flex items-center justify-center flex-shrink-0">
-            <Activity className="w-4 h-4 text-accent" />
+      <div className="flex-shrink-0 border-b border-[rgb(var(--shell-border-rgb))] px-4 py-5">
+        <div className={`flex items-center ${collapsed ? "justify-center" : "gap-3 px-1"}`}>
+          <div className="flex h-9 w-9 flex-shrink-0 items-center justify-center rounded-[12px] bg-[rgb(var(--shell-selected-rgb))]">
+            <Activity className="h-[18px] w-[18px] text-[rgb(var(--shell-text-strong-rgb))]" />
           </div>
           {!collapsed && (
             <div className="min-w-0">
-              <h1 className="text-sm font-semibold text-gray-100 truncate">{t("nav:brand")}</h1>
-              <p className="text-[11px] text-gray-500">{t("nav:brandSub")}</p>
+              <h1 className="truncate text-[15px] font-semibold leading-5 text-[rgb(var(--shell-text-strong-rgb))]">
+                {t("nav:brand")}
+              </h1>
+              <p className="mt-0.5 text-xs text-[rgb(var(--shell-text-muted-rgb))]">
+                {t("nav:brandSub")}
+              </p>
             </div>
           )}
         </div>
@@ -878,7 +882,10 @@ export function Sidebar({ wsConnected, collapsed, onToggle }: SidebarProps) {
           Chevron buttons appear at the edges when content is clipped, so the
           user knows there's more to reach without inspecting the scrollbar. */}
       <div className="flex-1 min-h-0 relative flex">
-        <nav ref={navRef} className="flex-1 overflow-y-auto overflow-x-hidden px-2 py-3 space-y-1">
+        <nav
+          ref={navRef}
+          className="flex-1 space-y-1.5 overflow-x-hidden overflow-y-auto px-3 py-4"
+        >
           {NAV_KEYS.map(({ to, icon: Icon, key }) => {
             const label = t(key);
             return (
@@ -888,16 +895,16 @@ export function Sidebar({ wsConnected, collapsed, onToggle }: SidebarProps) {
                 end={to === "/"}
                 title={collapsed ? label : undefined}
                 className={({ isActive }) =>
-                  `relative flex items-center gap-3 rounded-lg text-sm font-medium transition-colors duration-150 ${
-                    collapsed ? "justify-center px-2 py-2.5" : "px-3 py-2.5"
+                  `dashboard-nav-item relative flex min-h-11 items-center gap-3 rounded-[12px] text-[15px] font-medium transition-colors duration-150 ${
+                    collapsed ? "justify-center px-2.5 py-2" : "px-3.5 py-2"
                   } ${
                     isActive
-                      ? "bg-accent/10 text-accent border border-accent/20"
-                      : "text-gray-400 hover:text-gray-200 hover:bg-surface-3 border border-transparent"
+                      ? "bg-[rgb(var(--shell-selected-rgb))] text-[rgb(var(--shell-text-strong-rgb))] dark:bg-accent/15 dark:text-accent"
+                      : "border border-transparent text-[rgb(var(--shell-text-rgb))] hover:bg-[rgb(var(--shell-control-hover-rgb))] hover:text-[rgb(var(--shell-text-strong-rgb))] dark:text-gray-400 dark:hover:bg-surface-3 dark:hover:text-gray-200"
                   }`
                 }
               >
-                <Icon className="w-4 h-4 flex-shrink-0" />
+                <Icon className="h-[18px] w-[18px] flex-shrink-0" strokeWidth={1.5} />
                 {!collapsed && <span>{label}</span>}
               </NavLink>
             );
@@ -909,7 +916,7 @@ export function Sidebar({ wsConnected, collapsed, onToggle }: SidebarProps) {
             onClick={() => scrollNavBy(-160)}
             aria-label={t("nav:scrollUp")}
             title={t("nav:scrollUp")}
-            className="absolute top-1.5 right-[7px] z-10 inline-flex items-center justify-center w-6 h-6 rounded-md border border-border bg-surface-2/90 text-gray-300 hover:text-gray-50 hover:bg-surface-3 shadow-md backdrop-blur-sm transition-colors animate-fade-in"
+            className="absolute right-2 top-2 z-10 inline-flex h-7 w-7 animate-fade-in items-center justify-center rounded-[8px] border border-[rgb(var(--shell-border-rgb))] bg-[rgb(var(--shell-sidebar-rgb))] text-[rgb(var(--shell-text-muted-rgb))] transition-colors hover:bg-[rgb(var(--shell-control-hover-rgb))] hover:text-[rgb(var(--shell-text-strong-rgb))]"
           >
             <ChevronUp className="w-3.5 h-3.5" aria-hidden />
           </button>
@@ -920,7 +927,7 @@ export function Sidebar({ wsConnected, collapsed, onToggle }: SidebarProps) {
             onClick={() => scrollNavBy(160)}
             aria-label={t("nav:scrollDown")}
             title={t("nav:scrollDown")}
-            className="absolute bottom-1.5 right-[7px] z-10 inline-flex items-center justify-center w-6 h-6 rounded-md border border-border bg-surface-2/90 text-gray-300 hover:text-gray-50 hover:bg-surface-3 shadow-md backdrop-blur-sm transition-colors animate-fade-in"
+            className="absolute bottom-2 right-2 z-10 inline-flex h-7 w-7 animate-fade-in items-center justify-center rounded-[8px] border border-[rgb(var(--shell-border-rgb))] bg-[rgb(var(--shell-sidebar-rgb))] text-[rgb(var(--shell-text-muted-rgb))] transition-colors hover:bg-[rgb(var(--shell-control-hover-rgb))] hover:text-[rgb(var(--shell-text-strong-rgb))]"
           >
             <ChevronDown className="w-3.5 h-3.5" aria-hidden />
           </button>
@@ -928,7 +935,7 @@ export function Sidebar({ wsConnected, collapsed, onToggle }: SidebarProps) {
       </div>
 
       {/* Language controls */}
-      <div className="px-2 pb-2 flex-shrink-0">
+      <div className="flex-shrink-0 px-3 pb-2">
         {collapsed ? (
           <CollapsedLanguagePicker
             value={currentLanguage}
@@ -937,11 +944,11 @@ export function Sidebar({ wsConnected, collapsed, onToggle }: SidebarProps) {
             onChange={changeLanguage}
           />
         ) : (
-          <div className="rounded-lg border border-border bg-surface-2 p-2">
-            <p className="px-1 text-[10px] font-semibold uppercase tracking-wider text-gray-500">
+          <div>
+            <p className="px-1 text-xs font-medium text-[rgb(var(--shell-text-muted-rgb))]">
               {t("nav:language")}
             </p>
-            <div className="mt-2">
+            <div className="mt-1.5">
               <Select<SupportedLanguage>
                 value={currentLanguage}
                 onChange={changeLanguage}
@@ -953,16 +960,16 @@ export function Sidebar({ wsConnected, collapsed, onToggle }: SidebarProps) {
       </div>
 
       {/* Theme toggle */}
-      <div className="px-2 pb-2 flex-shrink-0">
+      <div className="flex-shrink-0 px-3 pb-2">
         <button
           type="button"
           onClick={toggleTheme}
           aria-label={isLight ? t("nav:switchToDark") : t("nav:switchToLight")}
           title={isLight ? t("nav:switchToDark") : t("nav:switchToLight")}
-          className={`w-full h-10 rounded-lg border border-border bg-surface-2 transition-colors ${
+          className={`w-full rounded-[10px] transition-colors ${
             collapsed
-              ? "flex items-center justify-center text-gray-400 hover:text-gray-200 hover:bg-surface-3"
-              : "flex items-center gap-2.5 px-3 text-gray-300 hover:text-gray-100 hover:bg-surface-3"
+              ? "flex min-h-10 items-center justify-center text-[rgb(var(--shell-text-muted-rgb))] hover:bg-[rgb(var(--shell-control-hover-rgb))] hover:text-[rgb(var(--shell-text-strong-rgb))]"
+              : "flex min-h-10 items-center gap-3 px-3 text-[13px] font-medium text-[rgb(var(--shell-text-rgb))] hover:bg-[rgb(var(--shell-control-hover-rgb))] hover:text-[rgb(var(--shell-text-strong-rgb))]"
           }`}
         >
           {isLight ? (
@@ -971,7 +978,7 @@ export function Sidebar({ wsConnected, collapsed, onToggle }: SidebarProps) {
             <Sun className="w-4 h-4 flex-shrink-0" />
           )}
           {!collapsed && (
-            <span className="text-[11px] font-semibold uppercase tracking-wide">
+            <span>
               {isLight ? t("nav:themeDark") : t("nav:themeLight")}
             </span>
           )}
@@ -979,13 +986,13 @@ export function Sidebar({ wsConnected, collapsed, onToggle }: SidebarProps) {
       </div>
 
       {/* Collapse toggle */}
-      <div className="px-2 py-2 flex-shrink-0">
+      <div className="flex-shrink-0 px-3 py-2">
         <button
           onClick={onToggle}
-          className={`w-full h-10 rounded-lg border border-border bg-surface-2 transition-colors ${
+          className={`w-full rounded-[10px] transition-colors ${
             collapsed
-              ? "flex items-center justify-center text-gray-400 hover:text-gray-200 hover:bg-surface-3"
-              : "flex items-center gap-2.5 px-3 text-gray-300 hover:text-gray-100 hover:bg-surface-3"
+              ? "flex min-h-10 items-center justify-center text-[rgb(var(--shell-text-muted-rgb))] hover:bg-[rgb(var(--shell-control-hover-rgb))] hover:text-[rgb(var(--shell-text-strong-rgb))]"
+              : "flex min-h-10 items-center gap-3 px-3 text-[13px] font-medium text-[rgb(var(--shell-text-rgb))] hover:bg-[rgb(var(--shell-control-hover-rgb))] hover:text-[rgb(var(--shell-text-strong-rgb))]"
           }`}
           title={collapsed ? t("nav:expand") : t("nav:collapse")}
           aria-label={collapsed ? t("nav:expand") : t("nav:collapse")}
@@ -995,7 +1002,7 @@ export function Sidebar({ wsConnected, collapsed, onToggle }: SidebarProps) {
           ) : (
             <>
               <PanelLeftClose className="w-4 h-4 flex-shrink-0" />
-              <span className="text-[11px] font-semibold uppercase tracking-wide">
+              <span>
                 {t("nav:collapseShort")}
               </span>
             </>
@@ -1005,7 +1012,7 @@ export function Sidebar({ wsConnected, collapsed, onToggle }: SidebarProps) {
 
       {/* Footer */}
       <div
-        className={`px-3 pt-3 pb-4 border-t border-border space-y-2.5 flex-shrink-0 ${collapsed ? "px-2" : ""}`}
+        className={`flex-shrink-0 space-y-1 border-t border-[rgb(var(--shell-border-rgb))] px-3 pb-4 pt-3 ${collapsed ? "px-2" : ""}`}
       >
         <button
           type="button"
